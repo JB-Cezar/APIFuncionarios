@@ -1,0 +1,21 @@
+# Habilitar mod_rewrite
+RewriteEngine On
+
+# Permitir acesso aos arquivos PHP diretamente
+<FilesMatch "\.php$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Configurar tipos de conteúdo
+AddType application/json .json
+
+# Habilitar CORS para desenvolvimento
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Redirecionar requisições OPTIONS (preflight CORS)
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
